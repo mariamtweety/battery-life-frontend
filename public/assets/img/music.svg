@@ -1,0 +1,16 @@
+<svg width="400" height="300" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#831843" />
+      <stop offset="100%" stop-color="#500724" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" rx="12" fill="url(#g5)"/>
+  <circle cx="180" cy="145" r="18" fill="#EC4899"/>
+  <circle cx="225" cy="135" r="18" fill="#EC4899"/>
+  <rect x="194" y="100" width="8" height="45" fill="#EC4899"/>
+  <rect x="239" y="90" width="8" height="45" fill="#EC4899"/>
+  <polygon points="194,100 247,90 247,105 194,115" fill="#EC4899"/>
+  <text x="200" y="225" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="22" font-weight="700">Фоновая музыка</text>
+  <text x="200" y="255" text-anchor="middle" fill="#F472B6" font-family="sans-serif" font-size="14">Bluetooth-наушники</text>
+</svg>

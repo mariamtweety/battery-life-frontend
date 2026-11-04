@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/components/BottomTabBar.tsx","./src/components/CatalogPage.tsx","./src/components/DefaultMedia.tsx","./src/components/FeedPage.tsx","./src/components/ScenarioCard.tsx","./src/components/ScenarioFilter.tsx","./src/data/mockBatteryScenarios.ts","./src/types/batteryScenario.ts"],"version":"5.9.3"}
