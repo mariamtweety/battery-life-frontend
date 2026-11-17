@@ -54,7 +54,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
             <p className="mb-2">Сценарии не найдены</p>
             <button
               type="button"
-              className="btn btn-sm btn-outline-info"
+              className="show-all-btn"
               onClick={() => onFilterApply(24)}
             >
               Показать все
