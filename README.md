@@ -86,3 +86,31 @@
 2. **Кнопка «Добавить»** — открывает двухшаговую форму создания/публикации сценария (заблокирована `disabled` для гостя в ЛР5, доступна авторизованному создателю).
 3. **Кнопка «Сценарии» (Плитка)** — доступна для гостя, открывает каталог карточек с фильтрацией.
 4. **Кнопка «Вход»** — открывает форму авторизации (заблокирована `disabled` для гостя в ЛР5, будет активна в ЛР6).
+
+---
+
+## Лабораторная работа №6: Внедрение Redux Toolkit, кодогенерации Axios и авторизации
+
+### 1. Реализованная архитектура состояния (Redux Toolkit):
+- `store/index.ts`: Конфигурация Redux Store с поддержкой devtools и thunk middleware.
+- `store/slices/filterSlice.ts`: Слайс хранения параметров фильтрации (`maxHours`, `search`) с действиями `setMaxHours`, `setSearch`, `resetFilter`. При деавторизации (выходе) фильтр автоматически сбрасывается.
+- `store/slices/authSlice.ts`: Слайс авторизации с ручной отправкой axios-запросов (без кодогенерации по требованиям ЛР6) на `/api/users/login`, `/api/users/register`, `/api/users/logout`. Хранит состояние `isAuthenticated`, `token`, `user`, `loading`, `error`, синхронизирует токен в `localStorage` и cookie.
+- `store/slices/scenarioSlice.ts`: Слайс сценариев, использующий асинхронные `createAsyncThunk` и сгенерированный клиент `ScenariosApi` на базе `axios`:
+  - `fetchBatteryScenariosThunk`: Запрос каталога сценариев с фильтром по времени/поиску с бэкенда с откатом (fallback) на mock-данные при отсутствии связи с сервером.
+  - `fetchBatteryScenarioFeedThunk`: Запрос сценария для ленты.
+  - `toggleBatteryScenarioLikeThunk`: Переключение лайка на бэкенде.
+  - `deleteBatteryScenarioThunk`: Логическое удаление сценария (доступно создателю/модератору).
+  - `fetchBatteryScenarioDraftThunk`, `createBatteryScenarioDraftThunk`, `publishBatteryScenarioThunk`: Двухэтапное создание и публикация сценария.
+
+### 2. Кодогенерация API из OpenAPI / Swagger:
+- Сгенерирован клиент в каталоге `src/api/generated` с помощью OpenAPI Generator (`typescript-axios`) из спецификации Swagger бэкенда.
+- Настроен Axios-клиент `src/api/client.ts` с интерцептором для автоматической подстановки токена авторизации `Authorization: Bearer <JWT>`.
+
+### 3. Проксирование и CORS:
+В `vite.config.ts` настроено локальное проксирование:
+- `/api` -> `http://localhost:8080` (бэкенд REST API)
+- `/resources` -> `http://localhost:8080` (статические медиафайлы)
+- `/minio` -> `http://localhost:9000` (хранилище объектов MinIO / S3)
+
+### 4. Блокирующий оверлей при сетевых запросах:
+- Компонент `LoadingOverlay` отображает анимацию загрузки поверх интерфейса во время выполнения thunk-запросов и блокирует действия пользователя до завершения ответа.

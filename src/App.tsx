@@ -1,76 +1,101 @@
 import React, { useState, useEffect } from 'react';
-import { mockBatteryScenarios } from './data/mockBatteryScenarios';
+import { useAppDispatch, useAppSelector } from './store/hooks';
+import {
+  fetchBatteryScenariosThunk,
+  fetchBatteryScenarioFeedThunk,
+  setActiveScenarioId,
+} from './store/slices/scenarioSlice';
+import { performLogout } from './store/slices/authSlice';
+import { resetFilter } from './store/slices/filterSlice';
 import { BatteryScenario } from './types/batteryScenario';
 import { FeedPage } from './components/FeedPage';
 import { CatalogPage } from './components/CatalogPage';
+import { AddScenarioPage } from './components/AddScenarioPage';
+import { AuthPage } from './components/AuthPage';
 import { BottomTabBar, ActiveTabKey } from './components/BottomTabBar';
+import { LoadingOverlay } from './components/LoadingOverlay';
 
 export const App: React.FC = () => {
-  // Коллекция mock-объектов сценариев
-  const [scenarios, setScenarios] = useState<BatteryScenario[]>(mockBatteryScenarios);
+  const dispatch = useAppDispatch();
 
-  // Текущая активная вкладка: 'feed' (лента) или 'catalog' (плитка)
-  const [activeTab, setActiveTab] = useState<ActiveTabKey>('catalog');
+  // Состояние из Redux
+  const scenarios = useAppSelector((state) => state.batteryScenarios.items);
+  const activeScenarioId = useAppSelector(
+    (state) => state.batteryScenarios.activeScenarioId,
+  );
+  const scenariosLoading = useAppSelector(
+    (state) => state.batteryScenarios.loading,
+  );
+  const authLoading = useAppSelector((state) => state.auth.loading);
+  const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
+  const maxHoursFilter = useAppSelector((state) => state.filter.maxHours);
 
-  // ID сценария, выбранного для просмотра в ленте
-  // Сценарий по умолчанию для ленты — «Игры / Gaming» (id: 3)
-  const [activeScenarioId, setActiveScenarioId] = useState<number>(3);
+  // Текущая вкладка в приложении: поддерживаем ?tab=feed|catalog|add|login из URL
+  const initialTab = (new URLSearchParams(window.location.search).get('tab') as ActiveTabKey) || 'catalog';
+  const [activeTab, setActiveTab] = useState<ActiveTabKey>(initialTab);
 
-  // Состояние лайков гостя в сессии
-  const [likedScenarioIds, setLikedScenarioIds] = useState<Set<number>>(new Set());
+  // Загружаем сценарии при старте и при изменении фильтра
+  useEffect(() => {
+    dispatch(fetchBatteryScenariosThunk({ maxHours: maxHoursFilter }));
+  }, [dispatch, maxHoursFilter]);
 
-  // Состояние фильтрации по времени использования (по умолчанию 24 ч — отображать все)
-  const [maxHoursFilter, setMaxHoursFilter] = useState<number>(24);
+  // Загружаем данные для ленты при смене активного сценария
+  useEffect(() => {
+    if (activeScenarioId) {
+      dispatch(fetchBatteryScenarioFeedThunk(activeScenarioId));
+    }
+  }, [dispatch, activeScenarioId]);
 
   // Список только опубликованных сценариев (для навигации в ленте)
-  const publishedScenarios = scenarios.filter((s) => s.scenario_status === 'published');
+  const publishedScenarios = scenarios.filter(
+    (s) => s.scenario_status === 'published',
+  );
 
-  // Хук переключения на следующий сценарий в ленте
+  // Переключение на следующий сценарий в ленте
   const handleNextScenario = () => {
-    const currentIndex = publishedScenarios.findIndex((s) => s.id === activeScenarioId);
+    const currentIndex = publishedScenarios.findIndex(
+      (s) => s.id === activeScenarioId,
+    );
     if (currentIndex === -1 || currentIndex === publishedScenarios.length - 1) {
-      setActiveScenarioId(publishedScenarios[0]?.id || 1);
+      const firstId = publishedScenarios[0]?.id || 1;
+      dispatch(setActiveScenarioId(firstId));
     } else {
-      setActiveScenarioId(publishedScenarios[currentIndex + 1].id);
+      dispatch(setActiveScenarioId(publishedScenarios[currentIndex + 1].id));
     }
   };
 
-  // Переключение лайка
-  const handleLikeToggle = (scenarioId: number) => {
-    setLikedScenarioIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(scenarioId)) {
-        next.delete(scenarioId);
-      } else {
-        next.add(scenarioId);
-      }
-      return next;
-    });
-  };
-
-  // Выбор карточки на странице каталога -> переход на ленту с этой карточки
+  // Выбор карточки на странице каталога -> переход в ленту
   const handleScenarioSelect = (scenario: BatteryScenario) => {
-    setActiveScenarioId(scenario.id);
+    dispatch(setActiveScenarioId(scenario.id));
     setActiveTab('feed');
   };
 
-  // Удаление сценария (логическое переключение статуса на 'deleted')
-  const handleDeleteScenario = (scenarioId: number) => {
-    setScenarios((prev) =>
-      prev.map((s) => (s.id === scenarioId ? { ...s, scenario_status: 'deleted' } : s)),
-    );
+  // Выход из аккаунта прямо из навбара, без перехода на какую-либо страницу
+  const handleLogout = async () => {
+    await dispatch(performLogout());
+    dispatch(resetFilter());
+    dispatch(fetchBatteryScenariosThunk({ maxHours: 24 }));
   };
 
-  // Применение фильтрации по времени использования
-  const handleFilterApply = (maxHours: number) => {
-    setMaxHoursFilter(maxHours);
-  };
+  // Вкладка «Добавить» недоступна гостю, вкладка «Вход» — авторизованному
+  useEffect(() => {
+    if (!isAuthenticated && activeTab === 'add') {
+      setActiveTab('catalog');
+    }
+    if (isAuthenticated && activeTab === 'login') {
+      setActiveTab('catalog');
+    }
+  }, [isAuthenticated, activeTab]);
 
-  // Синхронизация заголовка страницы через useEffect
+  // Синхронизация заголовка страницы
   useEffect(() => {
     const current = scenarios.find((s) => s.id === activeScenarioId);
     if (activeTab === 'feed' && current) {
-      document.title = `Лента: ${current.scenario_title} | Сценарии батареи`;
+      document.title = `Лента: ${current.scenario_title} | Battery Life`;
+    } else if (activeTab === 'add') {
+      document.title = 'Добавить сценарий | Battery Life';
+    } else if (activeTab === 'login') {
+      document.title = 'Вход | Battery Life';
     } else {
       document.title = 'Сценарии | Расчет времени работы от аккумулятора';
     }
@@ -78,36 +103,50 @@ export const App: React.FC = () => {
 
   return (
     <div className="mobile-app-wrapper">
-      {/* Страница «Лента» */}
+      {/* Глобальный оверлей блокировки интерфейса во время сетевых запросов */}
+      <LoadingOverlay show={scenariosLoading || authLoading} />
+
+      {/* 1. Страница «Лента» */}
       {activeTab === 'feed' && (
-        <FeedPage
-          scenarios={publishedScenarios}
-          activeScenarioId={activeScenarioId}
-          onNextScenario={handleNextScenario}
-          onLikeToggle={handleLikeToggle}
-          likedScenarioIds={likedScenarioIds}
+        <FeedPage onNextScenario={handleNextScenario} />
+      )}
+
+      {/* 2. Страница «Добавить» */}
+      {activeTab === 'add' && (
+        <AddScenarioPage
+          onSuccess={() => {
+            setActiveTab('catalog');
+          }}
         />
       )}
 
-      {/* Страница «Плитка / Сценарии» */}
+      {/* 3. Страница «Плитка / Сценарии» */}
       {activeTab === 'catalog' && (
-        <CatalogPage
-          scenarios={scenarios}
-          maxHoursFilter={maxHoursFilter}
-          onFilterApply={handleFilterApply}
-          onScenarioSelect={handleScenarioSelect}
-          onDeleteScenario={handleDeleteScenario}
+        <CatalogPage onScenarioSelect={handleScenarioSelect} />
+      )}
+
+      {/* 4. Страница «Вход» (только для гостя) */}
+      {activeTab === 'login' && !isAuthenticated && (
+        <AuthPage
+          onSuccessRedirect={() => {
+            dispatch(fetchBatteryScenariosThunk({ maxHours: maxHoursFilter }));
+            setActiveTab('catalog');
+          }}
         />
       )}
 
-      {/* Нижняя навигационная панель из 4 пунктов */}
+      {/* Нижняя навигационная панель */}
       <BottomTabBar
         activeTab={activeTab}
         onTabChange={(tab) => {
-          if (tab === 'feed' || tab === 'catalog') {
-            setActiveTab(tab);
+          // Если не авторизован, вкладка 'add' недоступна
+          if (tab === 'add' && !isAuthenticated) {
+            return;
           }
+          setActiveTab(tab);
         }}
+        onLogout={handleLogout}
+        isAuthenticated={isAuthenticated}
       />
     </div>
   );

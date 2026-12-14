@@ -1,38 +1,26 @@
 import React, { useState } from 'react';
-import { BatteryScenario } from '../types/batteryScenario';
+import { useAppDispatch, useAppSelector } from '../store/hooks';
+import { toggleBatteryScenarioLikeThunk } from '../store/slices/scenarioSlice';
 import { DefaultScenarioVideo } from './DefaultMedia';
 
 interface FeedPageProps {
-  scenarios: BatteryScenario[];
-  activeScenarioId?: number;
   onNextScenario: () => void;
-  onLikeToggle: (scenarioId: number) => void;
-  likedScenarioIds: Set<number>;
 }
 
 /**
- * Страница "Лента" сценариев автономной работы в точности по feed-screen.png:
- * - Вертикальное фоновое автовоспроизводимое видео.
- * - Оверлей снизу:
- *   - Заголовок сценария (например, "Фотосъемка")
- *   - Описание со ссылкой "... ещё" / "... меньше"
- *   - Плашки-теги: "Расход = 1000 мА*ч" и "Время использования = 5 ч"
- * - Боковая панель справа:
- *   - Иконка сердца и счетчик лайков
- *   - Кнопка "Следующий" со стрелкой вниз
+ * Страница "Лента" сценариев автономной работы.
+ * Интегрирована с Redux Toolkit и асинхронными thunk-действиями.
  */
-export const FeedPage: React.FC<FeedPageProps> = ({
-  scenarios,
-  activeScenarioId,
-  onNextScenario,
-  onLikeToggle,
-  likedScenarioIds,
-}) => {
+export const FeedPage: React.FC<FeedPageProps> = ({ onNextScenario }) => {
+  const dispatch = useAppDispatch();
+  const scenarios = useAppSelector((state) => state.batteryScenarios.items);
+  const activeScenarioId = useAppSelector((state) => state.batteryScenarios.activeScenarioId);
+  const [likedScenarioIds, setLikedScenarioIds] = useState<Set<number>>(new Set());
   const [isDescriptionExpanded, setIsDescriptionExpanded] = useState<boolean>(false);
 
-  // Находим активный сценарий или берем первый опубликованный
+  const publishedScenarios = scenarios.filter((s) => s.scenario_status === 'published');
   const currentScenario =
-    scenarios.find((s) => s.id === activeScenarioId) || scenarios[0];
+    publishedScenarios.find((s) => s.id === activeScenarioId) || publishedScenarios[0];
 
   if (!currentScenario) {
     return (
@@ -45,10 +33,21 @@ export const FeedPage: React.FC<FeedPageProps> = ({
     );
   }
 
-  const isLiked = likedScenarioIds.has(currentScenario.id);
-  const likesDisplayCount = currentScenario.likes_count + (isLiked ? 1 : 0);
+  const isLikedLocally = likedScenarioIds.has(currentScenario.id);
 
-  // Проверка на длинное описание (больше 85 символов)
+  const handleLike = () => {
+    dispatch(toggleBatteryScenarioLikeThunk(currentScenario.id));
+    setLikedScenarioIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(currentScenario.id)) {
+        next.delete(currentScenario.id);
+      } else {
+        next.add(currentScenario.id);
+      }
+      return next;
+    });
+  };
+
   const isLongDescription = currentScenario.scenario_description.length > 85;
   const shortDescriptionText = isLongDescription
     ? `${currentScenario.scenario_description.slice(0, 85)}...`
@@ -58,19 +57,20 @@ export const FeedPage: React.FC<FeedPageProps> = ({
     <div className="feed-page">
       {/* Фоновое видео сценария */}
       <div className="video-container">
-        <DefaultScenarioVideo key={currentScenario.id}
+        <DefaultScenarioVideo
+          key={currentScenario.id}
           src={currentScenario.video_url}
           className="bg-video"
         />
       </div>
 
-      {/* Боковая панель действий справа как на feed-screen.png */}
+      {/* Боковая панель действий справа */}
       <div className="feed-actions-sidebar">
         {/* Кнопка Лайк */}
         <button
           type="button"
-          className={`feed-like-action ${isLiked ? 'liked' : ''}`}
-          onClick={() => onLikeToggle(currentScenario.id)}
+          className={`feed-like-action ${isLikedLocally ? 'liked' : ''}`}
+          onClick={handleLike}
           aria-label="Поставить лайк сценарию"
           title="Нравится"
         >
@@ -82,7 +82,7 @@ export const FeedPage: React.FC<FeedPageProps> = ({
               strokeLinecap="round"
             />
           </svg>
-          <span className="feed-like-count">{likesDisplayCount}</span>
+          <span className="feed-like-count">{currentScenario.likes_count}</span>
         </button>
 
         {/* Кнопка Следующий */}
@@ -103,7 +103,7 @@ export const FeedPage: React.FC<FeedPageProps> = ({
         </button>
       </div>
 
-      {/* Оверлей снизу: Заголовок, описание и теги точно как на feed-screen.png */}
+      {/* Оверлей снизу: Заголовок, описание и теги */}
       <div className="feed-content-overlay">
         <h2 className="feed-scenario-title">{currentScenario.scenario_title}</h2>
 
@@ -122,7 +122,7 @@ export const FeedPage: React.FC<FeedPageProps> = ({
           )}
         </p>
 
-        {/* Теги по предметной области как в templates/scenario_feed.html */}
+        {/* Теги по предметной области */}
         <div className="feed-tags-row">
           <span className="feed-badge">
             Расход = {currentScenario.battery_drain_mah} мА*ч

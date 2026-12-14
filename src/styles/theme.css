@@ -540,3 +540,662 @@ body {
 .show-all-btn:hover {
   background: var(--accent-color-hover);
 }
+
+/* Стили для страницы авторизации и профиля */
+.auth-page-container,
+.add-container {
+  padding: 0 0 110px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 32px 22px 20px;
+}
+
+.header h1 {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 29px;
+  color: var(--primary-text-color);
+}
+
+.status-badge {
+  background: var(--input-fields-color);
+  color: var(--accent-color);
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid var(--border-color);
+}
+
+.auth-card {
+  margin: 0 22px;
+  padding: 24px 18px;
+  background: var(--section-color);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px var(--border-color), 0 0 20px rgba(0, 0, 0, 0.4);
+}
+
+.auth-mode-switch {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  background: var(--input-fields-color);
+  padding: 4px;
+  border-radius: 10px;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted-text-color);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mode-btn.active {
+  background: var(--accent-color);
+  color: #ffffff;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth-error-alert {
+  padding: 10px 14px;
+  background: rgba(225, 29, 72, 0.15);
+  border: 1px solid rgba(225, 29, 72, 0.4);
+  color: #ff6b8b;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.cancel-draft-btn {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--muted-text-color);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cancel-draft-btn:hover {
+  color: var(--primary-text-color);
+  border-color: var(--accent-color);
+}
+
+/* Стили формы добавления */
+.upload-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.upload-box {
+  min-height: 64px;
+  border-radius: 12px;
+  background: var(--section-color);
+  border: 1px dashed var(--border-color);
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.upload-box:hover,
+.upload-box.active {
+  border-color: var(--accent-color);
+  background: rgba(14, 159, 225, 0.08);
+}
+
+.upload-box-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-box-label {
+  font-size: 13px;
+  color: var(--primary-text-color);
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.media-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted-labels-color);
+  margin-bottom: 8px;
+}
+
+.scenario-form {
+  padding: 0 22px;
+}
+
+.form-card {
+  background: var(--section-color);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted-labels-color);
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  height: 40px;
+  background: var(--input-fields-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--primary-text-color);
+  font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
+.form-group input.disabled-input {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted-text-color);
+  cursor: not-allowed;
+}
+
+.description-group {
+  margin-top: 14px;
+}
+
+.description-group textarea {
+  height: 80px;
+  resize: vertical;
+}
+
+.submit-action-btn {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin-top: 20px;
+  background: var(--accent-color);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.submit-action-btn:hover {
+  background: var(--accent-color-hover);
+}
+
+.submit-action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Оверлей блокировки интерфейса и загрузки */
+.global-loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 17, 23, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 32px;
+  background: #171b24;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+.loading-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--primary-text-color);
+}
+
+/* Точное соответствие шаблону Add / scenario_form.css */
+.add-container {
+  width: 100%;
+  max-width: 420px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 0 0 100px;
+  background-color: #171b24;
+  box-sizing: border-box;
+}
+
+.add-container .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 140px 22px 30px;
+}
+
+.add-container .header h1 {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 29px;
+  color: #ffffff;
+  margin: 0;
+}
+
+.add-container .status-badge {
+  background: rgba(165, 170, 169, 0.08);
+  color: #0e9fe1;
+  padding: 4px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 15px;
+  border: 0;
+}
+
+.scenario-form {
+  padding: 0 22px;
+  box-sizing: border-box;
+}
+
+.media-label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 700;
+  color: rgba(165, 170, 169, 0.5);
+}
+
+.upload-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.upload-box {
+  height: 62px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px rgba(165, 170, 169, 0.2), 0 0 20px rgba(15, 17, 23, 0.3);
+  border-radius: 12px;
+  background: linear-gradient(250deg, rgba(255, 255, 255, 0.025), transparent), #13131f;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  padding: 0;
+}
+
+.upload-box.disabled-box {
+  cursor: default;
+}
+
+.default-img-preview {
+  position: absolute;
+  top: 11px;
+  left: 12px;
+  height: 40px;
+  width: 40px;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.upload-box-label {
+  font-size: 15px;
+  font-weight: 400;
+  color: #a5aaa9;
+  position: absolute;
+  top: 21px;
+  left: 64px;
+  margin: 0;
+}
+
+.form-card {
+  background: rgba(19, 19, 31, 0.7);
+  border: 0;
+  box-shadow: inset 0 0 0 1px rgba(165, 170, 169, 0.2), 0 0 20px rgba(15, 17, 23, 0.3);
+  border-radius: 12px;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-sizing: border-box;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 700;
+  color: rgba(165, 170, 169, 0.5);
+  margin-bottom: 4px;
+}
+
+.form-group input,
+.form-group textarea {
+  display: block;
+  width: 100%;
+  height: 36px;
+  background: rgba(165, 170, 169, 0.08);
+  border: 0;
+  box-shadow: inset 0 0 0 1px rgba(165, 170, 169, 0.2);
+  border-radius: 8px;
+  padding: 0 10px;
+  color: #e0e0e0;
+  font: 400 14px/17px Inter, sans-serif;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 1px #0e9fe1;
+}
+
+.form-group input:disabled,
+.form-group input.disabled-input {
+  pointer-events: none;
+  user-select: none;
+  cursor: default;
+  opacity: 1;
+  background: rgba(165, 170, 169, 0.03);
+  box-shadow: inset 0 0 0 1px rgba(165, 170, 169, 0.2);
+  color: rgba(165, 170, 169, 0.5);
+  -webkit-text-fill-color: rgba(165, 170, 169, 0.5);
+}
+
+.form-group input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.form-group input[type="number"]::-webkit-inner-spin-button,
+.form-group input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.description-group {
+  margin: 14px 0 0;
+}
+
+.description-group label {
+  margin-left: 4px;
+  margin-bottom: 5px;
+  font-size: 13px;
+  line-height: 15px;
+}
+
+.description-group textarea {
+  height: 58px;
+  background: rgba(19, 19, 31, 0.7);
+  box-shadow: inset 0 0 0 1px rgba(165, 170, 169, 0.2);
+  padding: 12px 16px;
+  border-radius: 10px;
+  resize: none;
+  color: #e0e0e0;
+}
+
+.submit-action-btn {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin-top: 20px;
+  background: #0e9fe1;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.submit-action-btn:hover {
+  background: #0480b6;
+}
+
+.submit-action-btn:active {
+  transform: translateY(0);
+}
+
+/* Нижний навбар в точности как на скриншоте пользователя */
+.bottom-tabs {
+  display: flex;
+  height: 60px;
+  margin-top: 2px;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.tab-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: rgba(165, 170, 169, 0.7);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px 0;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.tab-btn.active {
+  color: #0e9fe1;
+  font-weight: 700;
+}
+
+.tab-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Стили обновленной страницы авторизации под дизайн-систему */
+.auth-header-banner {
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  padding-left: 64px;
+}
+
+.auth-banner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.auth-banner-subtext {
+  font-size: 11px;
+  color: rgba(165, 170, 169, 0.6);
+  line-height: 14px;
+}
+
+.auth-switch-footer {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.auth-switch-prompt {
+  font-size: 13px;
+  color: var(--muted-text-color);
+}
+
+.auth-switch-link-btn {
+  background: transparent;
+  border: none;
+  color: var(--accent-color);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease;
+}
+
+.auth-switch-link-btn:hover {
+  color: var(--accent-color-hover);
+}
+
+/* Акцентный текстовый блок страницы входа */
+.auth-lead-block {
+  margin-bottom: 20px;
+  padding: 0 2px;
+}
+
+.auth-lead-title {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 24px;
+  color: #ffffff;
+  margin-bottom: 6px;
+  letter-spacing: -0.2px;
+}
+
+.auth-lead-subtitle {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  color: #a5aaa9;
+  margin: 0;
+}
+
+/* Акцентная голубая вертикальная линия слева */
+.auth-lead-block {
+  margin-bottom: 22px;
+  padding-left: 14px;
+  border-left: 3.5px solid var(--accent-color);
+  border-radius: 2px;
+}
+
+/* Поднимаем шапку страницы авторизации выше */
+.auth-page-container .header {
+  margin: 64px 22px 20px !important;
+}
+
+/* Отдаляем нижний блок от шапки на странице авторизации */
+.auth-page-container .scenario-form {
+  margin-top: 36px;
+}
+
+/* Аккуратная разделительная черта под шапкой входа в систему */
+.auth-page-container .header {
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(165, 170, 169, 0.15);
+}
+
+/* Оформление плашки гость/статуса точь-в-точь как бейдж Черновик */
+.auth-page-container .status-badge {
+  background: var(--input-fields-color);
+  color: var(--accent-color);
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 16px;
+  border: 1px solid var(--border-color);
+  letter-spacing: 0.2px;
+}
+
+/* Чуть уменьшаем отступ от черты до контента ниже */
+.auth-page-container .scenario-form {
+  margin-top: 20px !important;
+}
+
+/* Увеличиваем боковые паддинги у плашки гость */
+.auth-page-container .status-badge {
+  padding: 6px 22px !important;
+}
+
+/* Голубой фон плашки гость с белым контрастным текстом */
+.auth-page-container .status-badge {
+  background: var(--accent-color) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--accent-color) !important;
+  box-shadow: 0 0 12px rgba(14, 159, 225, 0.35);
+}
+
+/* Полупрозрачный голубой фон плашки гость с голубым акцентным текстом */
+.auth-page-container .status-badge {
+  background: rgba(14, 159, 225, 0.16) !important;
+  color: var(--accent-color) !important;
+  border: 1px solid rgba(14, 159, 225, 0.35) !important;
+  box-shadow: 0 0 10px rgba(14, 159, 225, 0.15) !important;
+}
+
+/* Чуть меньше паддинги со всех сторон у плашки гость */
+.auth-page-container .status-badge {
+  padding: 4px 14px !important;
+}
+
+/* Уменьшаем внутренние и межблочные отступы карточки формы входа */
+.auth-page-container .form-card {
+  padding: 16px 16px 14px !important;
+  gap: 10px !important;
+}
