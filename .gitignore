@@ -45,3 +45,15 @@ dist-ssr
 crop_*.png
 navbar_extracted.png
 card*.png
+
+# Справочные материалы и макеты (не для репозитория)
+info.md
+screenshots/
+add-screen.png
+feed-screen.png
+scenarions-screen.png
+add_body.png
+feed_overlay.png
+
+# Артефакт сборки TypeScript
+tsconfig.tsbuildinfo
